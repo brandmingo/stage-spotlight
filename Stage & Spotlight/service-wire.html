@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe — Founder Executive Coaching Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --wire-bg: #F4F2EE;
+    --wire-surface: #EAE7E0;
+    --wire-border: #B8B2A8;
+    --wire-border-strong: #7A7468;
+    --wire-fill: #D8D3CA;
+    --wire-fill-dark: #A89E90;
+    --wire-fill-darkest: #6B6259;
+    --wire-text: #3A3530;
+    --wire-text-light: #8A8278;
+    --wire-text-lighter: #ABA49A;
+    --wire-accent: #4A6741;
+    --wire-accent-light: rgba(74,103,65,0.12);
+    --wire-red: #8B3A3A;
+    --wire-red-light: rgba(139,58,58,0.1);
+    --wire-blue: #2F4F6E;
+    --wire-blue-light: rgba(47,79,110,0.1);
+    --font-mono: 'DM Mono', monospace;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--wire-bg);
+    color: var(--wire-text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════════
+     WIREFRAME CHROME / HEADER
+  ══════════════════════════════════════ */
+  .wf-header {
+    background: var(--wire-text);
+    color: #EAE7E0;
+    padding: 14px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 200;
+  }
+  .wf-header-title {
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: 0.1em; font-weight: 400;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .wf-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .wf-dot-r { background: #FF6058; }
+  .wf-dot-y { background: #FFBD2E; }
+  .wf-dot-g { background: #27C93F; }
+  .wf-tabs {
+    display: flex; gap: 4px;
+  }
+  .wf-tab {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em;
+    padding: 6px 16px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent; color: rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+  .wf-tab.active { background: rgba(255,255,255,0.12); color: #EAE7E0; border-color: rgba(255,255,255,0.3); }
+  .wf-tab:hover { color: #EAE7E0; }
+  .wf-meta {
+    font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* ══════════════════════════════════════
+     VIEW CONTAINERS
+  ══════════════════════════════════════ */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ══════════════════════════════════════
+     SHARED WIREFRAME ATOMS
+  ══════════════════════════════════════ */
+  .wf-page {
+    max-width: 1200px; margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  /* Section wrapper */
+  .wf-section {
+    margin-bottom: 12px;
+    border: 1.5px solid var(--wire-border);
+    background: white;
+    position: relative;
+  }
+  .wf-section-inner { padding: 32px; }
+
+  /* Section annotation label */
+  .wf-section-label {
+    position: absolute; top: -1px; left: -1px;
+    background: var(--wire-text);
+    color: #EAE7E0; font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: 0.18em; font-weight: 500;
+    padding: 3px 10px; text-transform: uppercase;
+  }
+  .wf-section-note {
+    position: absolute; top: -1px; right: -1px;
+    background: var(--wire-accent-light);
+    color: var(--wire-accent); font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: 0.12em;
+    padding: 3px 10px; border-left: 1px solid var(--wire-border);
+    max-width: 360px; text-align: right;
+  }
+
+  /* Dimension annotation */
+  .wf-dim {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-text-lighter); letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .wf-dim::before { content: ''; display: block; width: 20px; height: 1px; background: currentColor; }
+  .wf-dim::after { content: ''; display: block; width: 20px; height: 1px; background: currentColor; }
+
+  /* Image placeholder */
+  .wf-img {
+    background: var(--wire-fill);
+    border: 1.5px dashed var(--wire-border-strong);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    position: relative;
+  }
+  .wf-img::before, .wf-img::after {
+    content: ''; position: absolute;
+    background: var(--wire-border); opacity: 0.5;
+  }
+  .wf-img::before {
+    width: 100%; height: 1px;
+    top: 50%; transform: rotate(-8deg);
+  }
+  .wf-img::after {
+    width: 100%; height: 1px;
+    top: 50%; transform: rotate(8deg);
+  }
+  .wf-img-label {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--wire-border-strong); letter-spacing: 0.12em;
+    position: relative; z-index: 1;
+    background: var(--wire-fill); padding: 4px 10px;
+    border: 1px solid var(--wire-border);
+  }
+  .wf-img-size {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-text-lighter); position: relative; z-index: 1;
+  }
+
+  /* Text placeholder blocks */
+  .wf-h1 {
+    height: 72px; background: var(--wire-fill-dark);
+    border-radius: 1px; margin-bottom: 10px;
+    display: flex; align-items: center; padding: 0 16px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: white; position: relative;
+  }
+  .wf-h1-tag {
+    position: absolute; right: 12px; top: 8px;
+    font-size: 8px; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .wf-h2 {
+    height: 48px; background: var(--wire-fill-darkest);
+    border-radius: 1px; margin-bottom: 10px;
+    display: flex; align-items: center; padding: 0 16px;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+    color: white; position: relative; max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .wf-h2-tag {
+    position: absolute; right: 12px; top: 8px;
+    font-size: 8px; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+  }
+  .wf-h3 {
+    height: 28px; background: var(--wire-fill-dark);
+    border-radius: 1px; margin-bottom: 8px;
+    display: flex; align-items: center; padding: 0 12px;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em;
+    color: white;
+  }
+  .wf-p {
+    background: var(--wire-fill);
+    border-radius: 1px; margin-bottom: 6px;
+    padding: 10px 12px;
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-text-light); line-height: 1.8;
+  }
+  .wf-p-line {
+    height: 8px; background: var(--wire-border); border-radius: 10px; margin-bottom: 5px;
+  }
+  .wf-p-line.short { width: 65%; }
+  .wf-p-line.med { width: 82%; }
+  .wf-p-line.full { width: 100%; }
+
+  /* Button placeholder */
+  .wf-btn {
+    height: 48px; background: var(--wire-text);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em;
+    color: white; text-transform: uppercase; border-radius: 1px;
+    position: relative; cursor: default;
+  }
+  .wf-btn.outline {
+    background: transparent; border: 2px solid var(--wire-text);
+    color: var(--wire-text);
+  }
+  .wf-btn.full { width: 100%; }
+  .wf-btn.cta {
+    background: var(--wire-fill-darkest);
+    width: 280px; margin: 0 auto;
+  }
+  .wf-btn-tag {
+    position: absolute; right: -1px; top: -18px;
+    font-size: 8px; color: var(--wire-accent);
+    font-family: var(--font-mono); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Card placeholder */
+  .wf-card {
+    border: 1.5px solid var(--wire-border);
+    background: white; padding: 20px;
+    position: relative;
+  }
+  .wf-card.emphasis { border-width: 2.5px; border-color: var(--wire-fill-darkest); }
+  .wf-card.dark-bg {
+    background: var(--wire-fill);
+    border-color: var(--wire-border-strong);
+  }
+
+  /* Icon placeholder */
+  .wf-icon {
+    width: 36px; height: 36px; border: 1.5px dashed var(--wire-border-strong);
+    background: var(--wire-fill); border-radius: 1px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .wf-icon::after {
+    content: '✦'; font-size: 12px; color: var(--wire-border-strong);
+  }
+  .wf-icon.lg { width: 52px; height: 52px; }
+  .wf-icon.circle { border-radius: 50%; }
+  .wf-icon.num {
+    border-style: solid; background: var(--wire-fill-darkest);
+    font-family: var(--font-mono); font-size: 14px;
+    color: white; width: 44px; height: 44px;
+  }
+  .wf-icon.num::after { display: none; }
+
+  /* Connector lines */
+  .wf-connector {
+    height: 1.5px; background: var(--wire-border);
+    flex: 1; margin-top: 22px;
+  }
+  .wf-connector-v {
+    width: 1.5px; background: var(--wire-border);
+    margin: 0 auto; flex-grow: 1;
+  }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .split-60-40 { display: grid; grid-template-columns: 60fr 40fr; gap: 24px; }
+  .split-40-60 { display: grid; grid-template-columns: 40fr 60fr; gap: 24px; }
+
+  /* Annotation arrows and notes */
+  .wf-annot {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-accent); letter-spacing: 0.1em;
+    margin: 6px 0 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .wf-annot::before { content: '↳'; }
+
+  .wf-rule {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-red); background: var(--wire-red-light);
+    padding: 3px 8px; border-left: 2px solid var(--wire-red);
+    margin: 6px 0; letter-spacing: 0.06em;
+  }
+  .wf-note {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-blue); background: var(--wire-blue-light);
+    padding: 3px 8px; border-left: 2px solid var(--wire-blue);
+    margin: 6px 0; letter-spacing: 0.06em;
+  }
+
+  /* Spacer */
+  .wf-spacer { height: 32px; display: flex; align-items: center;
+    justify-content: center; position: relative; }
+  .wf-spacer::before { content: ''; position: absolute; left: 0; right: 0;
+    height: 1px; background: var(--wire-fill); }
+  .wf-spacer-label {
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--wire-text-lighter); background: white;
+    padding: 0 10px; position: relative; z-index: 1;
+    letter-spacing: 0.15em;
+  }
+
+  /* Nav bar wireframe */
+  .wf-nav {
+    height: 60px; border: 1.5px solid var(--wire-border);
+    background: var(--wire-fill-darkest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; margin-bottom: 12px;
+  }
+  .wf-nav-logo {
+    width: 120px; height: 20px; background: rgba(255,255,255,0.3);
+    border-radius: 1px;
+  }
+  .wf-nav-links { display: flex; gap: 24px; }
+  .wf-nav-link { width: 60px; height: 8px; background: rgba(255,255,255,0.2); border-radius: 10px; }
+  .wf-nav-cta { width: 100px; height: 32px; background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center;
+    justify-content: center; }
+  .wf-nav-cta-text { font-family: var(--font-mono); font-size: 8px;
+    color: rgba(255,255,255,0.6); letter-spacing: 0.15em; }
+
+  /* Checklist item */
+  .wf-check-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .wf-check-icon {
+    width: 18px; height: 18px; flex-shrink: 0;
+    border: 1.5px solid var(--wire-border-strong);
+    background: var(--wire-fill); border-radius: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--wire-accent); margin-top: 1px;
+  }
+  .wf-check-text { flex: 1; }
+
+  /* CTA dark section */
+  .wf-dark-section {
+    background: var(--wire-fill-darkest);
+    padding: 52px 60px; text-align: center;
+  }
+
+  /* List item for card */
+  .wf-list-item {
+    display: flex; gap: 8px; margin-bottom: 8px; align-items: flex-start;
+  }
+  .wf-bullet { color: var(--wire-border-strong); font-size: 12px; margin-top: 1px; }
+
+  /* Mobile only elements */
+  .mobile-only { display: none; }
+  .desktop-only { display: block; }
+
+  /* Section title bar */
+  .section-header {
+    padding: 32px 32px 0;
+    margin-bottom: 0;
+  }
+  .section-divider {
+    height: 1px; background: var(--wire-fill);
+    margin: 24px 32px;
+  }
+
+  /* ══════════════════════════════════════
+     MOBILE VIEW SPECIFIC
+  ══════════════════════════════════════ */
+  #view-mobile .wf-page { max-width: 390px; padding: 20px 20px 60px; }
+  #view-mobile .wf-section-inner { padding: 24px; }
+  #view-mobile .wf-h1 { height: 56px; }
+  #view-mobile .wf-h2 { max-width: 100%; }
+
+  /* Timeline vertical */
+  .vt-step { display: flex; gap: 16px; margin-bottom: 24px; position: relative; }
+  .vt-left { display: flex; flex-direction: column; align-items: center; }
+  .vt-line { width: 1.5px; flex: 1; background: var(--wire-border); margin-top: 4px; min-height: 40px; }
+  .vt-content { flex: 1; }
+
+  /* Comparison side note */
+  .emphasis-note {
+    position: absolute; top: -1px; left: -1px; right: -1px;
+    font-family: var(--font-mono); font-size: 8px;
+    background: var(--wire-fill-darkest); color: white;
+    padding: 2px 8px; letter-spacing: 0.12em;
+  }
+</style>
+</head>
+<body>
+
+<!-- CHROME HEADER -->
+<div class="wf-header">
+  <div class="wf-header-title">
+    <span class="wf-dot wf-dot-r"></span>
+    <span class="wf-dot wf-dot-y"></span>
+    <span class="wf-dot wf-dot-g"></span>
+    &nbsp;&nbsp;WIREFRAME — Founder Executive Coaching LP &nbsp;·&nbsp; v1.0
+  </div>
+  <div class="wf-tabs">
+    <div class="wf-tab active" onclick="switchView('desktop', this)">Desktop 1440px</div>
+    <div class="wf-tab" onclick="switchView('mobile', this)">Mobile 390px</div>
+  </div>
+  <div class="wf-meta">7 Sections &nbsp;·&nbsp; All layouts annotated</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DESKTOP VIEW
+══════════════════════════════════════════ -->
+<div id="view-desktop" class="view active">
+<div class="wf-page">
+
+  <!-- NAV (reference) -->
+  <div class="wf-nav">
+    <div class="wf-nav-logo"></div>
+    <div class="wf-nav-links">
+      <div class="wf-nav-link"></div>
+      <div class="wf-nav-link"></div>
+      <div class="wf-nav-link"></div>
+    </div>
+    <div class="wf-nav-cta"><span class="wf-nav-cta-text">CTA BUTTON</span></div>
+  </div>
+  <div class="wf-annot" style="margin-bottom:12px;">Sticky navigation bar · dark background</div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 1: HERO
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s1">
+    <div class="wf-section-label">§1 &nbsp;·&nbsp; HERO SECTION</div>
+    <div class="wf-section-note">60/40 split · content left · portrait right · above fold</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner">
+
+      <div class="split-60-40" style="min-height:520px;">
+        <!-- LEFT 60% -->
+        <div style="display:flex; flex-direction:column; justify-content:center; padding-right:24px;">
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-accent);letter-spacing:0.2em;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+            <span style="display:inline-block;width:24px;height:1px;background:var(--wire-accent)"></span>
+            EYEBROW TEXT — SMALL LABEL
+          </div>
+          <div class="wf-h1" style="height:88px;line-height:1.3;">
+            H1 HEADLINE — "Your Series A Isn't Won in the Slides. It's Won in the Q&A."
+            <span class="wf-h1-tag">H1 · 56–72px · Serif Display</span>
+          </div>
+          <div class="wf-note">H1 spans 2–3 lines max. Bold weight. Primary visual anchor.</div>
+
+          <div style="margin:14px 0 20px;" class="wf-p">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+            <div style="font-size:9px;color:var(--wire-text-lighter);margin-top:6px;font-family:var(--font-mono);">SUB-HEADLINE · 16–18px · 2–3 lines · persuasive supporting copy</div>
+          </div>
+
+          <div style="position:relative;width:240px;">
+            <div class="wf-btn" style="width:240px;">
+              [ APPLY NOW → ]
+            </div>
+            <div class="wf-btn-tag">PRIMARY CTA — HIGH CONTRAST</div>
+          </div>
+          <div class="wf-annot">Single CTA only — no secondary links in this zone</div>
+          <div class="wf-rule">No competing links. No secondary CTA. Reduce friction.</div>
+
+          <div style="margin-top:40px; display:flex; gap:40px;">
+            <div>
+              <div style="height:32px;width:80px;background:var(--wire-fill-dark);border-radius:1px;"></div>
+              <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-top:4px;">STAT + LABEL</div>
+            </div>
+            <div>
+              <div style="height:32px;width:80px;background:var(--wire-fill-dark);border-radius:1px;"></div>
+              <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-top:4px;">STAT + LABEL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 40% -->
+        <div class="wf-img" style="min-height:480px; border-radius:1px;">
+          <div class="wf-img-label">EXECUTIVE PORTRAIT</div>
+          <div class="wf-img-size">High-contrast B&W photography · Full bleed · Aspect ~2:3</div>
+          <div style="position:absolute;bottom:16px;right:16px;font-family:var(--font-mono);font-size:8px;color:var(--wire-border-strong);background:rgba(255,255,255,0.7);padding:3px 8px;letter-spacing:0.1em;">40% width column</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div style="display:flex;gap:16px;font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);padding:0 0 8px;">
+        <span>↔ Full viewport width (100vw)</span>
+        <span>↕ 100vh min-height</span>
+        <span>⬛ Dark background section</span>
+        <span>📐 60 / 40 column ratio</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 2: COMPARISON
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s2">
+    <div class="wf-section-label">§2 &nbsp;·&nbsp; CONTRAST / COMPARISON SECTION</div>
+    <div class="wf-section-note">Equal 2-col cards · right card emphasized border · centered H2</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner">
+
+      <div class="wf-h2">H2 — "The Demo Day Trap vs. Your 1:1 Private Edge" <span class="wf-h2-tag">H2 · Centered</span></div>
+      <div class="wf-spacer" style="margin:16px 0;"><span class="wf-spacer-label">32px gap</span></div>
+
+      <div class="grid-2">
+        <!-- Card Left -->
+        <div class="wf-card">
+          <div class="wf-h3">CARD TITLE — "The Generic Workshop"</div>
+          <div style="margin-top:12px;">
+            <div class="wf-list-item">
+              <span class="wf-bullet">—</span>
+              <div class="wf-p" style="flex:1;margin:0;">List item text line · normal weight</div>
+            </div>
+            <div class="wf-list-item">
+              <span class="wf-bullet">—</span>
+              <div class="wf-p" style="flex:1;margin:0;">List item text line · normal weight</div>
+            </div>
+            <div class="wf-list-item">
+              <span class="wf-bullet">—</span>
+              <div class="wf-p" style="flex:1;margin:0;">List item text line · normal weight</div>
+            </div>
+          </div>
+          <div class="wf-annot">Standard border · 1.5px · lower visual weight</div>
+        </div>
+
+        <!-- Card Right — emphasized -->
+        <div class="wf-card emphasis" style="position:relative;">
+          <div class="emphasis-note">EMPHASIZED CARD — THICKER BORDER / DARKER OUTLINE</div>
+          <div style="height:18px;"></div>
+          <div class="wf-h3">CARD TITLE — "Your 1:1 Private Edge"</div>
+          <div style="margin-top:12px;">
+            <div class="wf-list-item">
+              <span class="wf-bullet" style="color:var(--wire-accent);">✓</span>
+              <div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item · strong weight · premium differentiator</div>
+            </div>
+            <div class="wf-list-item">
+              <span class="wf-bullet" style="color:var(--wire-accent);">✓</span>
+              <div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item · strong weight · premium differentiator</div>
+            </div>
+            <div class="wf-list-item">
+              <span class="wf-bullet" style="color:var(--wire-accent);">✓</span>
+              <div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item · strong weight · premium differentiator</div>
+            </div>
+          </div>
+          <div class="wf-annot" style="color:var(--wire-accent);">Thicker border (2.5px) · dark outline · premium emphasis</div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">📐 50/50 column split &nbsp;·&nbsp; Equal width cards &nbsp;·&nbsp; White/light background section</div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 3: PHILOSOPHY
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s3">
+    <div class="wf-section-label">§3 &nbsp;·&nbsp; PHILOSOPHY — PERSUASION DNA</div>
+    <div class="wf-section-note">3-col horizontal grid · icon + H3 + paragraph per column</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner">
+
+      <div class="wf-h2">H2 — "What do Steve Jobs, Obama & Bezos have in common?" <span class="wf-h2-tag">Centered · H2</span></div>
+      <div style="text-align:center;margin:8px 0 24px;font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">Optional supporting subtext line centered below H2</div>
+
+      <div class="grid-3">
+        <!-- Column 1 -->
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px;">
+          <div class="wf-icon lg" style="margin-bottom:20px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;letter-spacing:0.15em;">ICON PLACEHOLDER · 52×52px</div>
+          <div class="wf-h3" style="width:100%;text-align:left;">H3 — "The Origin Myth"</div>
+          <div class="wf-p" style="text-align:left;width:100%;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+            <div class="wf-p-line short"></div>
+          </div>
+          <div class="wf-annot" style="align-self:flex-start;">Short paragraph · 40–60 words max</div>
+        </div>
+
+        <!-- Column 2 -->
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px;border-left:1px solid var(--wire-fill);border-right:1px solid var(--wire-fill);">
+          <div class="wf-icon lg" style="margin-bottom:20px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;letter-spacing:0.15em;">ICON PLACEHOLDER · 52×52px</div>
+          <div class="wf-h3" style="width:100%;text-align:left;">H3 — "The Data Story Bridge"</div>
+          <div class="wf-p" style="text-align:left;width:100%;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+            <div class="wf-p-line short"></div>
+          </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px;">
+          <div class="wf-icon lg" style="margin-bottom:20px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;letter-spacing:0.15em;">ICON PLACEHOLDER · 52×52px</div>
+          <div class="wf-h3" style="width:100%;text-align:left;">H3 — "The Visionary Landing"</div>
+          <div class="wf-p" style="text-align:left;width:100%;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+            <div class="wf-p-line short"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">📐 3 equal columns · equal height · icons centered at top · text left-aligned · optional light/white bg</div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 4: PAIN POINTS
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s4">
+    <div class="wf-section-label">§4 &nbsp;·&nbsp; PAIN POINTS — WHY FOUNDERS FUMBLE</div>
+    <div class="wf-section-note">2×2 grid of square cards + full-width callout box · dark bg</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="background:var(--wire-fill);">
+
+      <div class="wf-h2" style="background:var(--wire-fill-darkest);">H2 — "Why Brilliant Founders Still Fumble" <span class="wf-h2-tag">Centered</span></div>
+      <div class="wf-spacer" style="margin:16px 0;"><span class="wf-spacer-label">32px gap</span></div>
+
+      <!-- 2x2 Grid -->
+      <div class="grid-2x2" style="gap:12px;">
+        <div class="wf-card dark-bg" style="min-height:180px;padding:24px;">
+          <div class="wf-icon" style="margin-bottom:14px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;">⚠ WARNING ICON · 36×36px</div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:8px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+        <div class="wf-card dark-bg" style="min-height:180px;padding:24px;">
+          <div class="wf-icon" style="margin-bottom:14px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;">⚠ WARNING ICON · 36×36px</div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:8px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+        <div class="wf-card dark-bg" style="min-height:180px;padding:24px;">
+          <div class="wf-icon" style="margin-bottom:14px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;">⚠ WARNING ICON · 36×36px</div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:8px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+        <div class="wf-card dark-bg" style="min-height:180px;padding:24px;">
+          <div class="wf-icon" style="margin-bottom:14px;"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:4px;">⚠ WARNING ICON · 36×36px</div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:8px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width callout -->
+      <div style="margin-top:12px; border:2px solid var(--wire-fill-darkest); background:white; padding:20px 28px; position:relative;">
+        <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);position:absolute;top:8px;right:12px;letter-spacing:0.12em;">FULL-WIDTH CALLOUT · SLIGHTLY OFFSET</div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="wf-icon lg"></div>
+          <div>
+            <div class="wf-h3" style="background:var(--wire-fill-dark);">CALLOUT TITLE — "The Anti-Group Promise: Max 10 Founders Per Quarter"</div>
+            <div class="wf-p" style="margin-top:6px;">
+              <div class="wf-p-line full"></div>
+              <div class="wf-p-line med"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wf-annot">Callout box sits outside the 2×2 grid · slight left offset to break alignment · draws the eye</div>
+
+      <div class="section-divider" style="background:var(--wire-border);"></div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-text-light);">📐 2×2 equal square cards · dark/muted bg section · full-width callout at bottom outside the grid</div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 5: PROCESS — TIMELINE
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s5">
+    <div class="wf-section-label">§5 &nbsp;·&nbsp; METHOD — HIGH-STAKES DIPLOMACY</div>
+    <div class="wf-section-note">Horizontal 3-step layout · numbered circles · connector lines</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner">
+
+      <div class="wf-h2">H2 — "High-Stakes Diplomacy: The 3-Step Process" <span class="wf-h2-tag">Centered</span></div>
+      <div class="wf-spacer" style="margin:20px 0;"><span class="wf-spacer-label">40px gap</span></div>
+
+      <!-- Horizontal step layout -->
+      <div style="display:flex;align-items:flex-start;gap:0;">
+        <!-- Step 1 -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;">
+          <div class="wf-icon num circle" style="margin-bottom:16px;">1</div>
+          <div class="wf-h3" style="width:100%;text-align:center;justify-content:center;">H3 — "The Audit"</div>
+          <div class="wf-p" style="text-align:left;width:100%;margin-top:10px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+          <div class="wf-annot" style="align-self:flex-start;">Step label · number circle · title · body copy</div>
+        </div>
+
+        <!-- Connector -->
+        <div style="display:flex;flex-direction:column;align-items:center;padding-top:22px;flex-shrink:0;width:60px;">
+          <div style="height:1.5px;width:100%;background:var(--wire-border);"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-top:4px;white-space:nowrap;">connector</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;">
+          <div class="wf-icon num circle" style="margin-bottom:16px;">2</div>
+          <div class="wf-h3" style="width:100%;text-align:center;justify-content:center;">H3 — "The Architecture"</div>
+          <div class="wf-p" style="text-align:left;width:100%;margin-top:10px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div style="display:flex;flex-direction:column;align-items:center;padding-top:22px;flex-shrink:0;width:60px;">
+          <div style="height:1.5px;width:100%;background:var(--wire-border);"></div>
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-top:4px;white-space:nowrap;">connector</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;">
+          <div class="wf-icon num circle" style="margin-bottom:16px;">3</div>
+          <div class="wf-h3" style="width:100%;text-align:center;justify-content:center;">H3 — "The Stress Test"</div>
+          <div class="wf-p" style="text-align:left;width:100%;margin-top:10px;">
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line full"></div>
+            <div class="wf-p-line med"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">📐 3 equal columns · numbered circle nodes at top · thin horizontal connectors between nodes · white bg</div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 6: AUTHORITY
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s6">
+    <div class="wf-section-label">§6 &nbsp;·&nbsp; AUTHORITY — WHY TRAIN WITH US</div>
+    <div class="wf-section-note">40/60 split · bold blockquote left · 3 checkmark items right</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner">
+
+      <div class="split-40-60" style="min-height:280px; align-items:center;">
+        <!-- LEFT 40% — Blockquote -->
+        <div style="padding-right:32px; border-right:2px solid var(--wire-fill);">
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:10px;letter-spacing:0.15em;">BLOCKQUOTE — LARGE BOLD TEXT · LEFT 40%</div>
+          <div style="height:3px;width:32px;background:var(--wire-fill-darkest);margin-bottom:12px;"></div>
+          <div style="background:var(--wire-fill-darkest);padding:20px 24px;">
+            <div style="font-family:var(--font-mono);font-size:11px;color:white;line-height:1.5;letter-spacing:0.04em;">
+              " Because Capital Follows Conviction "
+            </div>
+          </div>
+          <div class="wf-annot">Large, bold decorative quote · no subtext needed · acts as section anchor</div>
+        </div>
+
+        <!-- RIGHT 60% — Checklist -->
+        <div style="padding-left:32px;">
+          <div style="font-family:var(--font-mono);font-size:8px;color:var(--wire-text-lighter);margin-bottom:14px;letter-spacing:0.15em;">3 STACKED CHECK ITEMS · RIGHT 60%</div>
+
+          <div class="wf-check-item">
+            <div class="wf-check-icon">✓</div>
+            <div class="wf-check-text">
+              <div class="wf-h3">H3 — "Executive-Specific"</div>
+              <div class="wf-p" style="margin-top:4px;">
+                <div class="wf-p-line full"></div>
+                <div class="wf-p-line med"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-check-item">
+            <div class="wf-check-icon">✓</div>
+            <div class="wf-check-text">
+              <div class="wf-h3">H3 — "ROI-Driven"</div>
+              <div class="wf-p" style="margin-top:4px;">
+                <div class="wf-p-line full"></div>
+                <div class="wf-p-line med"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wf-check-item">
+            <div class="wf-check-icon">✓</div>
+            <div class="wf-check-text">
+              <div class="wf-h3">H3 — "Discreet"</div>
+              <div class="wf-p" style="margin-top:4px;">
+                <div class="wf-p-line full"></div>
+                <div class="wf-p-line med"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div style="font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">📐 40/60 split · blockquote left (large bold) · checkmark icon + H3 + 2 lines text · stacked right · light bg</div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────
+       SECTION 7: CLOSING CTA
+  ─────────────────────────────────────────── -->
+  <div class="wf-section" id="s7">
+    <div class="wf-section-label">§7 &nbsp;·&nbsp; CLOSING CTA — FULL WIDTH DARK SECTION</div>
+    <div class="wf-section-note">Full-width dark bg · centered text · single CTA · no distractions</div>
+    <div style="height:16px;"></div>
+
+    <div class="wf-dark-section">
+      <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:0.2em;margin-bottom:16px;">FULL WIDTH · DARK BACKGROUND CONTAINER</div>
+
+      <div style="height:60px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;max-width:600px;margin:0 auto 16px;border-radius:1px;">
+        <span style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.7);letter-spacing:0.08em;">H2 — "Picture This Moment."</span>
+      </div>
+
+      <div style="max-width:500px;margin:0 auto 28px;">
+        <div style="height:8px;background:rgba(255,255,255,0.15);border-radius:10px;margin-bottom:6px;"></div>
+        <div style="height:8px;background:rgba(255,255,255,0.15);border-radius:10px;margin-bottom:6px;width:80%;margin-left:auto;margin-right:auto;"></div>
+        <div style="height:8px;background:rgba(255,255,255,0.15);border-radius:10px;width:60%;margin-left:auto;margin-right:auto;"></div>
+        <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.3);text-align:center;margin-top:8px;letter-spacing:0.12em;">NARROW CENTERED PARAGRAPH · max-width ~500px · readability constraint</div>
+      </div>
+
+      <div style="position:relative;display:flex;justify-content:center;">
+        <div class="wf-btn cta">[ PRIMARY CTA BUTTON ]</div>
+        <div style="position:absolute;bottom:-18px;font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:0.12em;">High-contrast button · centered · 280px wide · single action only</div>
+      </div>
+
+      <div style="margin-top:40px;font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.25);text-align:center;letter-spacing:0.1em;">OPTIONAL: small privacy note / no-obligation text below button</div>
+    </div>
+
+    <div style="padding:12px 32px;font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">
+      📐 Full viewport width · dark bg · all text centered · no navigation · no competing elements · ends the page
+    </div>
+  </div>
+
+  <!-- Page footer annotation -->
+  <div style="margin-top:32px;padding:16px 24px;border:1px dashed var(--wire-border);background:var(--wire-fill);font-family:var(--font-mono);font-size:9px;color:var(--wire-text-light);line-height:1.8;">
+    <strong style="display:block;margin-bottom:8px;letter-spacing:0.12em;color:var(--wire-text);">DESIGN SPEC NOTES — DESKTOP</strong>
+    ↔ Max content width: 1200px · auto-margins · 40px side padding on container<br>
+    ↕ Section vertical padding: 80–120px top/bottom each<br>
+    🎨 Color system: Deep Charcoal #1A1A1A · Slate Grey · Crisp White · Gold accent<br>
+    🔤 Typography: Playfair Display (H1/H2) · Cormorant Garamond (H3/quotes) · DM Sans (body)<br>
+    📏 H1: 56–72px · H2: 40–48px · H3: 20–24px · Body: 15–16px · Label: 11px / 0.2em tracking<br>
+    🌐 Sections with dark bg: Hero, Pain Points, Closing CTA<br>
+    🧩 Sections with light bg: Comparison, Philosophy, Process, Authority
+  </div>
+
+</div><!-- /wf-page desktop -->
+</div><!-- /view-desktop -->
+
+
+<!-- ══════════════════════════════════════════
+     MOBILE VIEW
+══════════════════════════════════════════ -->
+<div id="view-mobile" class="view">
+<div class="wf-page">
+
+  <!-- MOBILE NAV -->
+  <div class="wf-nav" style="padding:0 16px;">
+    <div class="wf-nav-logo" style="width:80px;"></div>
+    <div style="width:32px;height:24px;display:flex;flex-direction:column;justify-content:space-between;padding:3px 0;">
+      <div style="height:2px;background:rgba(255,255,255,0.4);border-radius:2px;"></div>
+      <div style="height:2px;background:rgba(255,255,255,0.4);border-radius:2px;width:70%;"></div>
+      <div style="height:2px;background:rgba(255,255,255,0.4);border-radius:2px;"></div>
+    </div>
+  </div>
+  <div class="wf-annot" style="margin-bottom:12px;">Mobile nav · logo + hamburger icon · no inline links</div>
+
+  <!-- ─── M §1: HERO ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§1 · HERO · MOBILE</div>
+    <div class="wf-section-note">Stacked · image top → H1 → sub → full-width CTA</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;">
+
+      <div class="wf-rule">MOBILE ORDER: Image → H1 → Sub-headline → CTA button</div>
+
+      <!-- Image TOP on mobile -->
+      <div class="wf-img" style="height:240px;margin-bottom:20px;">
+        <div class="wf-img-label">PORTRAIT IMAGE — TOP</div>
+        <div class="wf-img-size">Full width · ~16:9 or 4:3 crop on mobile</div>
+      </div>
+
+      <div class="wf-h1" style="height:72px;margin-bottom:10px;">H1 — Main Headline Block</div>
+
+      <div class="wf-p" style="margin-bottom:16px;">
+        <div class="wf-p-line full"></div>
+        <div class="wf-p-line full"></div>
+        <div class="wf-p-line med"></div>
+        <div style="font-size:8px;color:var(--wire-text-lighter);font-family:var(--font-mono);margin-top:4px;">SUB-HEADLINE · 2–3 lines</div>
+      </div>
+
+      <div class="wf-btn full">[ APPLY NOW → ] — FULL WIDTH</div>
+      <div class="wf-annot">Button fills full container width on mobile</div>
+    </div>
+  </div>
+
+  <!-- ─── M §2: COMPARISON ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§2 · COMPARISON · MOBILE</div>
+    <div class="wf-section-note">Stacked · Card 1 → Card 2 underneath</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;">
+
+      <div class="wf-h2" style="max-width:100%;margin-bottom:16px;">H2 — Centered Headline</div>
+
+      <div class="wf-card" style="margin-bottom:12px;">
+        <div class="wf-h3">CARD 1 — "The Generic Workshop"</div>
+        <div style="margin-top:10px;">
+          <div class="wf-list-item"><span class="wf-bullet">—</span><div class="wf-p" style="flex:1;margin:0;">List item text line</div></div>
+          <div class="wf-list-item"><span class="wf-bullet">—</span><div class="wf-p" style="flex:1;margin:0;">List item text line</div></div>
+          <div class="wf-list-item"><span class="wf-bullet">—</span><div class="wf-p" style="flex:1;margin:0;">List item text line</div></div>
+        </div>
+      </div>
+
+      <div class="wf-card emphasis" style="position:relative;">
+        <div class="emphasis-note">CARD 2 — THICKER BORDER — APPEARS BELOW CARD 1</div>
+        <div style="height:18px;"></div>
+        <div class="wf-h3">CARD 2 — "Your 1:1 Private Edge"</div>
+        <div style="margin-top:10px;">
+          <div class="wf-list-item"><span class="wf-bullet" style="color:var(--wire-accent);">✓</span><div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item</div></div>
+          <div class="wf-list-item"><span class="wf-bullet" style="color:var(--wire-accent);">✓</span><div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item</div></div>
+          <div class="wf-list-item"><span class="wf-bullet" style="color:var(--wire-accent);">✓</span><div class="wf-p" style="flex:1;margin:0;font-weight:600;color:var(--wire-text);">Bold list item</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── M §3: PHILOSOPHY ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§3 · PHILOSOPHY · MOBILE</div>
+    <div class="wf-section-note">Vertical list · icon left + H3 + text right per block</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;">
+
+      <div class="wf-h2" style="max-width:100%;margin-bottom:16px;">H2 — Centered Headline</div>
+      <div class="wf-rule">MOBILE: Icon LEFT · H3 + paragraph RIGHT · horizontal row layout per item</div>
+
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--wire-fill);">
+        <div class="wf-icon" style="margin-top:4px;flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div class="wf-h3" style="margin-bottom:6px;">H3 — "The Origin Myth"</div>
+          <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--wire-fill);">
+        <div class="wf-icon" style="margin-top:4px;flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div class="wf-h3" style="margin-bottom:6px;">H3 — "The Data Story Bridge"</div>
+          <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div class="wf-icon" style="margin-top:4px;flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div class="wf-h3" style="margin-bottom:6px;">H3 — "The Visionary Landing"</div>
+          <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── M §4: PAIN POINTS ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§4 · PAIN POINTS · MOBILE</div>
+    <div class="wf-section-note">Single column stack · 4 cards + callout box at bottom</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;background:var(--wire-fill);">
+
+      <div class="wf-h2" style="max-width:100%;background:var(--wire-fill-darkest);margin-bottom:16px;">H2 — Centered</div>
+      <div class="wf-rule">MOBILE: All 4 grid cards collapse to single column vertical stack</div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="wf-card dark-bg" style="padding:20px;">
+          <div class="wf-icon" style="margin-bottom:10px;"></div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:6px;"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+        <div class="wf-card dark-bg" style="padding:20px;">
+          <div class="wf-icon" style="margin-bottom:10px;"></div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:6px;"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+        <div class="wf-card dark-bg" style="padding:20px;">
+          <div class="wf-icon" style="margin-bottom:10px;"></div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:6px;"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+        <div class="wf-card dark-bg" style="padding:20px;">
+          <div class="wf-icon" style="margin-bottom:10px;"></div>
+          <div class="wf-h3">H3 — Pain Point Title</div>
+          <div class="wf-p" style="margin-top:6px;"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+
+        <!-- Callout -->
+        <div style="border:2px solid var(--wire-fill-darkest);background:white;padding:16px;">
+          <div class="wf-icon" style="margin-bottom:10px;"></div>
+          <div class="wf-h3">CALLOUT — Anti-Group Promise</div>
+          <div class="wf-p" style="margin-top:6px;"><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── M §5: PROCESS ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§5 · PROCESS · MOBILE</div>
+    <div class="wf-section-note">Vertical timeline · left line · steps snap to it</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;">
+
+      <div class="wf-h2" style="max-width:100%;margin-bottom:20px;">H2 — "High-Stakes Diplomacy"</div>
+      <div class="wf-rule">MOBILE: Horizontal 3-step collapses to vertical timeline — line runs down the left</div>
+
+      <div style="position:relative;padding-left:0;">
+        <div class="vt-step">
+          <div class="vt-left">
+            <div class="wf-icon num circle">1</div>
+            <div class="vt-line"></div>
+          </div>
+          <div class="vt-content">
+            <div class="wf-h3" style="margin-bottom:8px;">H3 — "The Audit"</div>
+            <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+          </div>
+        </div>
+
+        <div class="vt-step">
+          <div class="vt-left">
+            <div class="wf-icon num circle">2</div>
+            <div class="vt-line"></div>
+          </div>
+          <div class="vt-content">
+            <div class="wf-h3" style="margin-bottom:8px;">H3 — "The Architecture"</div>
+            <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+          </div>
+        </div>
+
+        <div class="vt-step" style="margin-bottom:0;">
+          <div class="vt-left">
+            <div class="wf-icon num circle">3</div>
+          </div>
+          <div class="vt-content">
+            <div class="wf-h3" style="margin-bottom:8px;">H3 — "The Stress Test"</div>
+            <div class="wf-p"><div class="wf-p-line full"></div><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── M §6: AUTHORITY ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§6 · AUTHORITY · MOBILE</div>
+    <div class="wf-section-note">Stacked · blockquote top → 3 check items below</div>
+    <div style="height:16px;"></div>
+    <div class="wf-section-inner" style="padding:20px;">
+
+      <div class="wf-rule">MOBILE: 40/60 split collapses → blockquote on top, check items stacked below</div>
+
+      <div style="background:var(--wire-fill-darkest);padding:20px;margin-bottom:20px;text-align:center;">
+        <div style="font-family:var(--font-mono);font-size:11px;color:white;line-height:1.5;">" Because Capital Follows Conviction "</div>
+        <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.35);margin-top:6px;">BLOCKQUOTE — FULL WIDTH ON MOBILE</div>
+      </div>
+
+      <div class="wf-check-item">
+        <div class="wf-check-icon">✓</div>
+        <div class="wf-check-text"><div class="wf-h3">H3 — "Executive-Specific"</div><div class="wf-p" style="margin-top:4px;"><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div></div>
+      </div>
+      <div class="wf-check-item">
+        <div class="wf-check-icon">✓</div>
+        <div class="wf-check-text"><div class="wf-h3">H3 — "ROI-Driven"</div><div class="wf-p" style="margin-top:4px;"><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div></div>
+      </div>
+      <div class="wf-check-item">
+        <div class="wf-check-icon">✓</div>
+        <div class="wf-check-text"><div class="wf-h3">H3 — "Discreet"</div><div class="wf-p" style="margin-top:4px;"><div class="wf-p-line full"></div><div class="wf-p-line med"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── M §7: CLOSING CTA ─── -->
+  <div class="wf-section">
+    <div class="wf-section-label">§7 · CLOSING CTA · MOBILE</div>
+    <div class="wf-section-note">Full width · text fills screen · same hierarchy as desktop</div>
+    <div style="height:16px;"></div>
+
+    <div class="wf-dark-section" style="padding:40px 20px;text-align:center;">
+      <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:0.15em;margin-bottom:14px;">DARK BACKGROUND · FULL WIDTH</div>
+      <div style="height:48px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;border-radius:1px;margin-bottom:14px;">
+        <span style="font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.7);">H2 — "Picture This Moment."</span>
+      </div>
+      <div style="margin-bottom:20px;">
+        <div style="height:7px;background:rgba(255,255,255,0.15);border-radius:10px;margin-bottom:5px;"></div>
+        <div style="height:7px;background:rgba(255,255,255,0.15);border-radius:10px;margin-bottom:5px;width:85%;margin-left:auto;margin-right:auto;"></div>
+        <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.3);margin-top:6px;letter-spacing:0.1em;">TEXT FILLS FULL WIDTH ON MOBILE (no narrow constraint)</div>
+      </div>
+      <div class="wf-btn full" style="background:rgba(255,255,255,0.15);color:white;">[ PRIMARY CTA BUTTON — FULL WIDTH ]</div>
+      <div style="font-family:var(--font-mono);font-size:8px;color:rgba(255,255,255,0.25);margin-top:12px;">optional micro-copy note</div>
+    </div>
+    <div style="padding:10px 20px;font-family:var(--font-mono);font-size:9px;color:var(--wire-text-lighter);">📐 Mobile: paragraph text fills full width · no max-width constraint applied</div>
+  </div>
+
+  <!-- Mobile spec notes -->
+  <div style="margin-top:24px;padding:14px 16px;border:1px dashed var(--wire-border);background:var(--wire-fill);font-family:var(--font-mono);font-size:9px;color:var(--wire-text-light);line-height:1.9;">
+    <strong style="display:block;margin-bottom:8px;letter-spacing:0.12em;color:var(--wire-text);">DESIGN SPEC NOTES — MOBILE (390px)</strong>
+    📱 Breakpoint: ≤768px — all multi-column layouts collapse to single column<br>
+    ↔ Side padding: 16–20px<br>
+    ↕ Section padding: 48–64px vertical<br>
+    🔤 H1: 36–44px · H2: 28–34px · H3: 18–20px · Body: 15px<br>
+    🔘 All CTAs: full-width (100%) on mobile<br>
+    📷 Hero image appears ABOVE headline on mobile<br>
+    🔗 Nav collapses to logo + hamburger<br>
+    📋 §3 Philosophy: icon-left + text-right horizontal row (not stacked icons above)
+  </div>
+
+</div><!-- /wf-page mobile -->
+</div><!-- /view-mobile -->
+
+<script>
+  function switchView(view, tabEl) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.wf-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('view-' + view).classList.add('active');
+    tabEl.classList.add('active');
+    window.scrollTo({ top: 60, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
